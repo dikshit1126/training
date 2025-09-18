@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tech Fest Event Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    :root {
+      --primary-color: #222;
+      --secondary-color: #f4f4f4;
+      --accent-color: #ff9800;
+      --highlight-color: #4caf50;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--secondary-color);
+      color: var(--primary-color);
+    }
+
+    header {
+      background: var(--primary-color);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav {
+      background: var(--accent-color);
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    nav button {
+      margin: 0 10px;
+      padding: 10px 20px;
+      border: none;
+      background: white;
+      color: var(--primary-color);
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    nav button:hover {
+      background: var(--highlight-color);
+      color: white;
+    }
+
+    .section {
+      display: none;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 10px;
+      margin-top: 20px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .active {
+      display: block;
+    }
+
+    .event-card {
+      background: var(--secondary-color);
+      margin: 15px 0;
+      padding: 15px;
+      border-left: 5px solid var(--accent-color);
+      border-radius: 5px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+    }
+
+    button.submit-btn {
+      background: var(--accent-color);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button.submit-btn:hover {
+      background: var(--highlight-color);
+    }
+
+    footer {
+      background: var(--primary-color);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tech Fest 2025 Portal</h1>
+    <p>Explore Events | Register | View Results</p>
+  </header>
+
+  <nav>
+    <button data-target="home">Home</button>
+    <button data-target="events">Events</button>
+    <button data-target="register">Register</button>
+    <button data-target="results">Results</button>
+  </nav>
+
+  <!-- Home Section -->
+  <div id="home" class="section active">
+    <h2>Welcome to Tech Fest 2025</h2>
+    <p>
+      Tech Fest 2025 brings together the brightest minds with exciting events, competitions, 
+      and exhibitions. Explore events, register yourself, and check out the results online.
+    </p>
+  </div>
+
+  <!-- Events Section -->
+  <div id="events" class="section">
+    <h2>Our Events</h2>
+    <div class="event-card">
+      <h3>Hackathon</h3>
+      <p>24-hour coding competition where teams build solutions to real-world problems.</p>
+    </div>
+    <div class="event-card">
+      <h3>Robotics Challenge</h3>
+      <p>Compete with your bots in various challenges and prove your engineering skills.</p>
+    </div>
+    <div class="event-card">
+      <h3>AI Quiz</h3>
+      <p>Test your knowledge of Artificial Intelligence and Machine Learning concepts.</p>
+    </div>
+  </div>
+
+  <!-- Register Section -->
+  <div id="register" class="section">
+    <h2>Register for Events</h2>
+    <form id="registrationForm">
+      <div class="form-group">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="form-group">
+        <label for="event">Select Event:</label>
+        <select id="event" required>
+          <option value="">-- Choose Event --</option>
+          <option value="Hackathon">Hackathon</option>
+          <option value="Robotics Challenge">Robotics Challenge</option>
+          <option value="AI Quiz">AI Quiz</option>
+        </select>
+      </div>
+      <button type="submit" class="submit-btn">Register</button>
+    </form>
+    <p id="successMessage" style="color:green;display:none;margin-top:10px;">
+      ✅ Registration successful!
+    </p>
+  </div>
+
+  <!-- Results Section -->
+  <div id="results" class="section">
+    <h2>Event Results</h2>
+    <ul>
+      <li><strong>Hackathon:</strong> Team Alpha</li>
+      <li><strong>Robotics Challenge:</strong> RoboMasters</li>
+      <li><strong>AI Quiz:</strong> DataWizards</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>© 2025 Tech Fest | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Navigation switching
+    $("nav button").click(function() {
+      let target = $(this).data("target");
+      $(".section").removeClass("active");
+      $("#" + target).addClass("active");
+    });
+
+    // Registration form
+    $("#registrationForm").submit(function(e) {
+      e.preventDefault();
+      $("#successMessage").fadeIn().delay(2000).fadeOut();
+      this.reset();
+    });
+  </script>
+</body>
+</html>
